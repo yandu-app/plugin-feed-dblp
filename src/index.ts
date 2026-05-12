@@ -6,7 +6,7 @@ import type {
   FetchResult,
   FeedEntry,
   FormatCapability,
-  PaperExternalIds,
+  ItemExternalIds,
 } from '@yandu/types';
 
 interface DblpHit {
@@ -151,7 +151,7 @@ class DblpAdapter implements FeedAdapter {
     };
   }
 
-  resolveDownload(externalIds: PaperExternalIds): { url: string; format: string; priority: number } | null {
+  resolveDownload(externalIds: ItemExternalIds): { url: string; format: string; priority: number } | null {
     const url = externalIds.url;
     if (!url) return null;
     return { url, format: 'text/html', priority: 2 };
