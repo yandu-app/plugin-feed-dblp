@@ -1,5 +1,5 @@
 {
-  "name": "yandu-plugin-feed-dblp",
+  "name": "@yandu/plugin-feed-dblp",
   "version": "1.0.0",
   "description": "Yandu plugin: DBLP Feed",
   "type": "module",
