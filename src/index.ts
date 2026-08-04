@@ -6,8 +6,15 @@ import type {
   FetchResult,
   FeedEntry,
   FormatCapability,
-  ItemExternalIds,
 } from '@yandu/types';
+
+interface CompatibleExternalIds {
+  arxiv?: string;
+  doi?: string;
+  pmid?: string;
+  ieee?: string;
+  url?: string;
+}
 
 interface DblpHit {
   info?: {
@@ -151,7 +158,7 @@ class DblpAdapter implements FeedAdapter {
     };
   }
 
-  resolveDownload(externalIds: ItemExternalIds): { url: string; format: string; priority: number } | null {
+  resolveDownload(externalIds: CompatibleExternalIds): { url: string; format: string; priority: number } | null {
     const url = externalIds.url;
     if (!url) return null;
     return { url, format: 'text/html', priority: 2 };
